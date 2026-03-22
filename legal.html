@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Assignment 2</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<link rel="stylesheet" type="text/css" href="css/main.css">
+</head>
+<body>
+<header>
+	<div class="left-side">
+	<!-- hamburger menu start -->
+		<img src="img/Hamburger_icon.svg.png" class="menu-icon" style="width:40px;height:40px;" onclick="openNav()">
+		<!-- The overlay -->
+		<div id="myNav" class="overlay">
+		  <!-- Button to close the overlay navigation -->
+		  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+
+		  <!-- Overlay content -->
+		  <div class="overlay-content">
+		    <a href="sell.html">Sell</a>
+		    <a href="basket.html">Basket</a>
+		    <a href="signin.html">Sign in</a>
+		  </div>
+		</div>
+	<!-- hamburger menu end -->
+
+		<div class="logo">
+			<img src="img/cex.png" class="logo-img">
+		</div>
+
+<!-- search bar start -->
+	<div class="searchbar">
+		<input type="text" height="40" width="40" placeholder="Search" id="searchInput">
+		<img src="img/search-bar-01.png" id="searchBtn">
+		<div id="searchResults" class="search-results"></div>
+	</div>
+<!-- search bar end -->	
+	</div>
+
+	<div class="right-side">
+		<div class="home">
+			<a href="index.html"><img src="img/home.png"></a>
+		</div>
+		<div class="basket">
+			<a href="basket.html"><img src="img/basket.png"></a>
+		</div>
+	</div>
+</header>
+
+<!-- Main Body Start -->
+<div class="main-legal">
+	<h2 class="legal-heading"><strong>CeX Terms & Conditions</strong></h2>
+	<ol type="1">
+		<li><strong>Interpretation and Scope</strong></li>
+			<p class="terms-conditions">These terms are applicable to the users of the website and any transactions done in the stores operated by CeX or under its licence. The Domain name webuy.com, and all subdomains, (hereinafter referred to as "Website") is owned by CeX.
+			Scope - Your use of this website & services in the store are governed by the following terms and conditions ("Terms of Use") including the applicable policies which are incorporated herein by way of reference.
+			If you transact on the website or in store, you agree to be bound by the Terms of Use. You shall be subject to the policies that are applicable to the website and stores for such transactions and/or access. By mere use of the website, you shall be contracting with CeX (Complete Entertainment Exchange) Limited and these Terms of Use including the policies constitute your binding obligations with CeX.
+			Part I of the terms apply to both Online and Store orders, whereas Part II and Part III apply to Online and Stores respectively.</p>
+		<li><strong>Definition</strong></li>
+			<ol>
+				<li> "Affiliates" means any website operator, retailer, kiosk operator, direct marketing company, telemarketer, or operator of other direct marketing campaigns that has entered into an agreement with CeX which compensates the affiliate for transactions resulting from business directed to the CeX by the affiliate.</li>
+				<li>“Buying” shall mean purchase of any product by a Customer from CeX.</li>
+				<li> "Cookies" means small text files which our website places on your device to store information about your shopping session and to identify your device.</li>
+				<li> “Exchange” shall mean an act of giving one thing and receiving another in consideration to cash, kind or donation.</li>
+				<li>"Website" means the website located at webuy.com and its subdomains and any subsequent URL which may replace it.</li>
+			</ol>
+		<li><strong>Buying from CeX</strong></li>
+		<p class="terms-conditions">7.1 You hereby acknowledge your sole responsibility to ensure that you have the relevant compatible accessories, suitable power step-downs, equipment, software, display devices and relevant machinery or otherwise needed to safely connect the products to power supplies, mains power, batteries and other devices.</p>
+		<p class="terms-conditions">7.2 For the purposes of maintaining appropriate demand and supply and ensure ‘natural’ price fluctuations and stock availability for the benefit of all our customers, CeX reserves the right to limit the number of units of any particular item, sold to any individual customer, at any time.</p>
+		<li><strong>Export Limitation</strong></li>
+		<p class="terms-conditions">Certain Products sold by CeX may have been purchased from outside the Republic of Ireland under certain agreements that restrict or forbid subsequent re-exportation from the Republic of Ireland. The Customer will not export any Product sold by CeX without first obtaining all appropriate approval from the relevant authorities.</p>
+	</ol>
+</div>
+<!-- Main Body End -->
+
+
+
+
+<footer>
+	<div class="container-fluid">
+		<div class="row sect1">
+			<!-- this makes sure the layout is applied to all screens/layouts -->
+			<div class="col-4 col-md-4 col-lg-4 col1"> 
+				<a href="about.html"><h4>About</h4></a>
+				<p>About Us</p>
+				<p>Careers</p>
+				<p>Franchising</p>
+				<p>Blog</p>
+				<p>Press</p>
+			</div>
+			<div class="col-4 col-md-4 col-lg-4 col1">
+				<a href="support.html"><h4>Support</h4></a>
+				<p>Find a Store</p>
+				<p>Contact us</p>
+				<p>FAQ's</p>
+			</div>
+			<div class="col-4 col-md-4 col-lg-4 col1">
+				<a href="legal.html"><h4>Legal</h4></a>
+				<p>Terms & Conditions</p>
+				<p>Cookies Policy</p>
+				<p>Privacy Policy</p>
+				<p>Manage Cookies</p>
+			</div>
+		</div>
+	</div>
+</footer>
+
+
+
+<script type="text/javascript">
+//Hamburger Menu
+// Open when someone clicks on the span element
+function openNav() {
+  document.getElementById("myNav").style.width = "100%";
+}
+
+// Close when someone clicks on the "x" symbol inside the overlay 
+function closeNav() {
+  document.getElementById("myNav").style.width = "0%";
+}
+//Hamburger Menu
+
+
+// search start
+const searchInput = document.getElementById("searchInput");
+const resultsBox = document.getElementById("searchResults");
+const searchBtn = document.getElementById("searchBtn");
+
+// Map categories to page URLs
+const pages = {
+    "Phones": "phones.html",
+    "Computing": "computing.html",
+    "Electronics": "electronics.html",
+    "Games": "games.html",
+    "Film & TV": "film-tv.html",
+    "Accessories": "accessories.html"
+};
+
+const categories = Object.keys(pages);
+
+// Function to redirect based on input
+function goToPage() {
+    let query = searchInput.value.trim().toLowerCase();
+    let page = categories.find(cat => cat.toLowerCase().includes(query));
+    if(page) {
+        window.location.href = pages[page];
+    } else {
+        alert("No page found for: " + searchInput.value);
+    }
+}
+
+// Show dropdown suggestions
+searchInput.addEventListener("keyup", function(e) {
+    let value = searchInput.value.toLowerCase();
+    resultsBox.innerHTML = "";
+
+    if(value === "") {
+        resultsBox.style.display = "none";
+        return;
+    }
+
+    let matches = categories.filter(cat => cat.toLowerCase().includes(value));
+
+    matches.forEach(match => {
+        let div = document.createElement("div");
+        div.textContent = match;
+
+        div.onclick = () => {
+            searchInput.value = match;
+            resultsBox.style.display = "none";
+            goToPage(); // optional: redirect immediately when clicked
+        };
+
+        resultsBox.appendChild(div);
+    });
+
+    resultsBox.style.display = matches.length ? "flex" : "none";
+
+    // If Enter key is pressed, redirect
+    if(e.key === "Enter") {
+        goToPage();
+    }
+});
+
+// Redirect on search button click
+searchBtn.addEventListener("click", goToPage);
+//search end
+
+
+//results start
+const container = document.getElementById("itemsContainer");
+
+const scrollAmount = 200;
+
+document.getElementById("scrollRight").addEventListener("click", () => {
+
+    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 5) {
+        // reached end -> go back to start
+        container.scrollTo({
+            left: 0,
+            behavior: "smooth"
+        });
+    } else {
+        container.scrollBy({
+            left: scrollAmount,
+            behavior: "smooth"
+        });
+    }
+
+});
+
+document.getElementById("scrollLeft").addEventListener("click", () => {
+
+    if (container.scrollLeft <= 0) {
+        // reached start -> go to end
+        container.scrollTo({
+            left: container.scrollWidth,
+            behavior: "smooth"
+        });
+    } else {
+        container.scrollBy({
+            left: -scrollAmount,
+            behavior: "smooth"
+        });
+    }
+
+});
+//results end
+
+//recommended 
+function scrollCards(containerId, direction){
+	const container = document.getElementById(containerId);
+
+	if (!container) return;
+
+	container.scrollBy({
+		left: direction * 320,
+		behavior: "smooth"
+	});
+}
+</script>
+</body>
+</html>

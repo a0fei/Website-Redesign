@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Assignment 2</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<link rel="stylesheet" type="text/css" href="css/main.css">
+</head>
+<body>
+<header>
+	<div class="left-side">
+	<!-- hamburger menu start -->
+		<img src="img/Hamburger_icon.svg.png" class="menu-icon" style="width:40px;height:40px;" onclick="openNav()">
+		<!-- The overlay -->
+		<div id="myNav" class="overlay">
+		  <!-- Button to close the overlay navigation -->
+		  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+
+		  <!-- Overlay content -->
+		  <div class="overlay-content">
+		    <a href="sell.html">Sell</a>
+		    <a href="basket.html">Basket</a>
+		    <a href="signin.html">Sign in</a>
+		  </div>
+		</div>
+	<!-- hamburger menu end -->
+
+		<div class="logo">
+			<img src="img/cex.png" class="logo-img">
+		</div>
+
+<!-- search bar start -->
+	<div class="searchbar">
+		<input type="text" height="40" width="40" placeholder="Search" id="searchInput">
+		<img src="img/search-bar-01.png" id="searchBtn">
+		<div id="searchResults" class="search-results"></div>
+	</div>
+<!-- search bar end -->	
+	</div>
+
+	<div class="right-side">
+		<div class="home">
+			<a href="index.html"><img src="img/home.png"></a>
+		</div>
+		<div class="basket">
+			<a href="basket.html"><img src="img/basket.png"></a>
+		</div>
+	</div>
+</header>
+
+<!-- Main Body Start -->
+
+<h1 class="basket-heading">Basket</h1>
+
+<div class="items-price">
+	<div class="basket-items">
+		<h2>Items</h2>
+		<div class="item1">
+			<img src="img/airpodspro.png" class="basket-img">
+			<div class="item-details">
+				<p class="product-name"><strong>Airpods Pro</strong></p>
+				<p class="product-price">€120</p>
+			</div>
+		</div>
+
+		<div class="item1">
+			<img src="img/iphone11.png" class="basket-img">
+			<div class="item-details">
+				<p class="product-name"><strong>iPhone 11 Mint</strong></p>
+				<p class="product-price">€190</p>
+			</div>
+		</div>
+
+		<div class="item1">
+			<img src="img/samsungS25.png" class="basket-img">
+			<div class="item-details">
+				<p class="product-name"><strong>Samsung S25</strong></p>
+				<p class="product-price">€400</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="cart-price">
+		<h2>Cart Price</h2>
+		<p><strong>Total:</strong> €710</p>
+	</div>
+</div>
+<!-- Main Body End -->
+
+
+<footer>
+	<div class="container-fluid">
+		<div class="row sect1">
+			<!-- this makes sure the layout is applied to all screens/layouts -->
+			<div class="col-4 col-md-4 col-lg-4 col1"> 
+				<a href="about.html"><h4>About</h4></a>
+				<p>About Us</p>
+				<p>Careers</p>
+				<p>Franchising</p>
+				<p>Blog</p>
+				<p>Press</p>
+			</div>
+			<div class="col-4 col-md-4 col-lg-4 col1">
+				<a href="support.html"><h4>Support</h4></a>
+				<p>Find a Store</p>
+				<p>Contact us</p>
+				<p>FAQ's</p>
+			</div>
+			<div class="col-4 col-md-4 col-lg-4 col1">
+				<a href="legal.html"><h4>Legal</h4></a>
+				<p>Terms & Conditions</p>
+				<p>Cookies Policy</p>
+				<p>Privacy Policy</p>
+				<p>Manage Cookies</p>
+			</div>
+		</div>
+	</div>
+</footer>
+
+
+
+
+<script type="text/javascript">
+//Hamburger Menu
+// Open when someone clicks on the span element
+function openNav() {
+  document.getElementById("myNav").style.width = "100%";
+}
+
+// Close when someone clicks on the "x" symbol inside the overlay 
+function closeNav() {
+  document.getElementById("myNav").style.width = "0%";
+}
+//Hamburger Menu
+
+
+// search start
+const searchInput = document.getElementById("searchInput");
+const resultsBox = document.getElementById("searchResults");
+const searchBtn = document.getElementById("searchBtn");
+
+// Map categories to page URLs
+const pages = {
+    "Phones": "phones.html",
+    "Computing": "computing.html",
+    "Electronics": "electronics.html",
+    "Games": "games.html",
+    "Film & TV": "film-tv.html",
+    "Accessories": "accessories.html"
+};
+
+const categories = Object.keys(pages);
+
+// Function to redirect based on input
+function goToPage() {
+    let query = searchInput.value.trim().toLowerCase();
+    let page = categories.find(cat => cat.toLowerCase().includes(query));
+    if(page) {
+        window.location.href = pages[page];
+    } else {
+        alert("No page found for: " + searchInput.value);
+    }
+}
+
+// Show dropdown suggestions
+searchInput.addEventListener("keyup", function(e) {
+    let value = searchInput.value.toLowerCase();
+    resultsBox.innerHTML = "";
+
+    if(value === "") {
+        resultsBox.style.display = "none";
+        return;
+    }
+
+    let matches = categories.filter(cat => cat.toLowerCase().includes(value));
+
+    matches.forEach(match => {
+        let div = document.createElement("div");
+        div.textContent = match;
+
+        div.onclick = () => {
+            searchInput.value = match;
+            resultsBox.style.display = "none";
+            goToPage(); // optional: redirect immediately when clicked
+        };
+
+        resultsBox.appendChild(div);
+    });
+
+    resultsBox.style.display = matches.length ? "flex" : "none";
+
+    // If Enter key is pressed, redirect
+    if(e.key === "Enter") {
+        goToPage();
+    }
+});
+
+// Redirect on search button click
+searchBtn.addEventListener("click", goToPage);
+//search end
+
+
+//results start
+const container = document.getElementById("itemsContainer");
+
+const scrollAmount = 200;
+
+document.getElementById("scrollRight").addEventListener("click", () => {
+
+    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 5) {
+        // reached end -> go back to start
+        container.scrollTo({
+            left: 0,
+            behavior: "smooth"
+        });
+    } else {
+        container.scrollBy({
+            left: scrollAmount,
+            behavior: "smooth"
+        });
+    }
+
+});
+
+document.getElementById("scrollLeft").addEventListener("click", () => {
+
+    if (container.scrollLeft <= 0) {
+        // reached start -> go to end
+        container.scrollTo({
+            left: container.scrollWidth,
+            behavior: "smooth"
+        });
+    } else {
+        container.scrollBy({
+            left: -scrollAmount,
+            behavior: "smooth"
+        });
+    }
+
+});
+//results end
+
+//recommended 
+function scrollCards(containerId, direction){
+	const container = document.getElementById(containerId);
+
+	if (!container) return;
+
+	container.scrollBy({
+		left: direction * 320,
+		behavior: "smooth"
+	});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Assignment 2</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	<link rel="stylesheet" type="text/css" href="css/main.css">
+</head>
+<body>
+<header>
+	<div class="left-side">
+	<!-- hamburger menu start -->
+		<img src="img/Hamburger_icon.svg.png" class="menu-icon" style="width:40px;height:40px;" onclick="openNav()">
+		<!-- The overlay -->
+		<div id="myNav" class="overlay">
+		  <!-- Button to close the overlay navigation -->
+		  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+
+		  <!-- Overlay content -->
+		  <div class="overlay-content">
+		    <a href="sell.html">Sell</a>
+		    <a href="basket.html">Basket</a>
+		    <a href="signin.html">Sign in</a>
+		  </div>
+		</div>
+	<!-- hamburger menu end -->
+
+		<div class="logo">
+			<img src="img/cex.png" class="logo-img">
+		</div>
+
+<!-- search bar start -->
+	<div class="searchbar">
+		<input type="text" height="40" width="40" placeholder="Search" id="searchInput">
+		<img src="img/search-bar-01.png" id="searchBtn">
+		<div id="searchResults" class="search-results"></div>
+	</div>
+<!-- search bar end -->	
+	</div>
+
+	<div class="right-side">
+		<div class="home">
+			<a href="index.html"><img src="img/home.png"></a>
+		</div>
+		<div class="basket">
+			<a href="basket.html"><img src="img/basket.png"></a>
+		</div>
+	</div>
+</header>
+
+
+<!-- items menu start -->
+<div class="items-menu gap-lg-5 flex-nowrap gap-2 ps-4 card-scroll">
+    <button class="arrow left" id="scrollLeft">
+        &#10094;
+    </button>
+    <div class="items-container" id="itemsContainer">
+        <a href="phones.html"><div class="items-show">
+        	<img src="img/phone.png" class="item-img">
+        	<p class="items-name">Phones</p>
+        </div></a>
+        <a href="computing.html"><div class="items-show">
+        	<img src="img/computers.png" class="item-img">
+        	<p class="items-name">Computing</p>
+        </div></a>
+        <a href="electronics.html"><div class="items-show">
+        	<img src="img/electronics.png" class="item-img">
+        	<p class="items-name">Electronics</p>
+        </div></a>
+        <a href="games.html"><div class="items-show">
+        	<img src="img/games.png" class="item-img">
+        	<p class="items-name">Games</p>
+        </div></a>
+        <a href="film-tv.html"><div class="items-show">
+        	<img src="img/film.png" class="item-img">
+        	<p class="items-name">Film & TV</p>
+        </div></a>
+        <a href="accessories.html"><div class="items-show">
+        	<img src="img/accessories.png" class="item-img">
+        	<p class="items-name">Accessories</p>
+        </div></a>
+    </div>
+    <button class="arrow right" id="scrollRight">
+        &#10095;
+    </button>
+</div>
+<!-- items menu end -->
+
+<!-- basic about start -->
+<div class="basicabt">
+		<div class="flex-items">5 Year Warrenty</div>
+		<div class="flex-items">Sustainable</div>
+		<div class="flex-items">Affordable Costs</div>
+</div>
+<!-- basic about end -->
+
+<!-- recommendation start -->
+<div class="recommended">
+	<h1>Recommended for you</h1>
+
+	<div class="container-fluid px-0 position-relative">
+
+		<button class="scroll-btn left btn btn-dark" onclick="scrollCards('cardContainer1', -1)">
+				&#10094;
+		</button>
+		<button class="scroll-btn right btn btn-dark" onclick="scrollCards('cardContainer1', 1)">
+				&#10095;
+		</button>
+
+		<div id="cardContainer1" class="row p-0 me-3 ms-3 flex-nowrap gap-2 gap-lg-5 ps-4 card-scroll">
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/mario.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Super Mario Odyssey</h5>
+			    <p class="card-text">Switch Software</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€20</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/wiisport.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Wii Sports</h5>
+			    <p class="card-text">Wii Software</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€5.50</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/animalcrossing.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Animal Crossing</h5>
+			    <p class="card-text">Switch Software</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€20</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/nintendo.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Nintendo Switch 2</h5>
+			    <p class="card-text">Nintendo Switch Hardware</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€485</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/spiderman.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Marvel's Spider-Man</h5>
+			    <p class="card-text">PS4 Software</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€25</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/ps4.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">PS4</h5>
+			    <p class="card-text">PS4 Hardware & Controller</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€155</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+		</div>
+	</div>
+	<p></p>
+	<h1>Popular</h1>
+
+	<div class="container-fluid px-0 position-relative">
+
+		<button class="scroll-btn left btn btn-dark" onclick="scrollCards('cardContainer2', -1)">
+				&#10094;
+		</button>
+		<button class="scroll-btn right btn btn-dark" onclick="scrollCards('cardContainer2', 1)">
+				&#10095;
+		</button>
+
+		<div id="cardContainer2" class="row p-0 me-3 ms-3 flex-nowrap gap-2 gap-lg-5 ps-4 card-scroll">
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/applekeyboard35.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Apple Keyboard</h5>
+			    <p class="card-text">Apple Hardware</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€35</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/metaoc.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Meta Oculus Quest 2 VR Headset</h5>
+			    <p class="card-text">VR Tech</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€210</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/callofduty2019.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Call of Duty: Modern Warfare (2019)</h5>
+			    <p class="card-text">PS4 Software</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€15</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/spiderman2.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Spider-Man 2</h5>
+			    <p class="card-text">PS5 Software</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€48</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/xboxcont.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Xbox series B ontroller</h5>
+			    <p class="card-text">Xbox Hardware</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€68</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+			<div class="card text" style="width: 18rem;">
+				<img class="card-img-top" src="img/hdmicable.png" alt="Card image cap">
+			  <div class="card-body">
+			    <h5 class="card-title">Cex HDMI Cable</h5>
+			    <p class="card-text">Cables Hardware</p>
+			    <div class="d-flex justify-content-between align-items-center"><p class="price mb-0">€6</p></div>
+			    <a href="basket.html" class="btn btn-primary basket-btn border border-0" style="background-color: #F50000;"><span><img src="img/basket.png" width="20px"></span></a>
+			  </div>
+			</div>
+
+		</div>
+	</div>
+
+</div>
+<!-- recommendation end -->
+
+
+<!-- Reviews Start -->
+<div class="reviews-section">
+    <h1>Reviews</h1>
+    <div class="reviews-wrapper">
+        <button class="scroll-btn left" onclick="scrollReviews(-1)">&#10094;</button>
+
+        <div id="reviewsContainer">
+            <!-- CARD 1 -->
+            <div class="review-card">
+                <img src="img/iphone15rev.png" alt="Review Image">
+                <div class="review-content">
+                    <h5>Great Phone!</h5>
+                    <p>Loved the camera and battery life.</p>
+                    <p class="review-date">Reviewed 2 days ago</p>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="review-card">
+                <img src="img/cex1.png" alt="Review Image">
+                <div class="review-content">
+                    <h5>Excellent Service</h5>
+                    <p>Fast shipping and easy purchase.</p>
+                    <p class="review-date">Reviewed 1 week ago</p>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="review-card">
+                <img src="img/cex1.png" alt="Review Image">
+                <div class="review-content">
+                    <h5>Highly Recommend</h5>
+                    <p>Everything works as expected.</p>
+                    <p class="review-date">Reviewed 3 days ago</p>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="review-card">
+                <img src="img/iphone15.png" alt="Review Image">
+                <div class="review-content">
+                    <h5>Very Happy</h5>
+                    <p>Great value for money.</p>
+                    <p class="review-date">Reviewed 5 days ago</p>
+                </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div class="review-card">
+                <img src="img/airpodspro.png" alt="Review Image">
+                <div class="review-content">
+                    <h5>Awesome!</h5>
+                    <p>Exactly as described, works perfectly.</p>
+                    <p class="review-date">Reviewed 1 day ago</p>
+                </div>
+            </div>
+
+            <!-- CARD 6 -->
+            <div class="review-card">
+                <img src="img/cex1.png" alt="Review Image">
+                <div class="review-content">
+                    <h5>Super Fast</h5>
+                    <p>Delivery was very quick.</p>
+                    <p class="review-date">Reviewed today</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="scroll-btn right" onclick="scrollReviews(1)">&#10095;</button>
+    </div>
+</div>
+<!-- Reviews End -->
+
+
+<footer>
+	<div class="container-fluid">
+		<div class="row sect1">
+			<!-- this makes sure the layout is applied to all screens/layouts -->
+			<div class="col-4 col-md-4 col-lg-4 col1"> 
+				<a href="about.html"><h4>About</h4></a>
+				<p>About Us</p>
+				<p>Careers</p>
+				<p>Franchising</p>
+				<p>Blog</p>
+				<p>Press</p>
+			</div>
+			<div class="col-4 col-md-4 col-lg-4 col1">
+				<a href="support.html"><h4>Support</h4></a>
+				<p>Find a Store</p>
+				<p>Contact us</p>
+				<p>FAQ's</p>
+			</div>
+			<div class="col-4 col-md-4 col-lg-4 col1">
+				<a href="legal.html"><h4>Legal</h4></a>
+				<p>Terms & Conditions</p>
+				<p>Cookies Policy</p>
+				<p>Privacy Policy</p>
+				<p>Manage Cookies</p>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<script type="text/javascript">
+//Hamburger Menu
+// Open when someone clicks on the span element
+function openNav() {
+  document.getElementById("myNav").style.width = "100%";
+}
+
+// Close when someone clicks on the "x" symbol inside the overlay 
+function closeNav() {
+  document.getElementById("myNav").style.width = "0%";
+}
+//Hamburger Menu
+
+
+// search start
+const searchInput = document.getElementById("searchInput");
+const resultsBox = document.getElementById("searchResults");
+const searchBtn = document.getElementById("searchBtn");
+
+// Map categories to page URLs
+const pages = {
+    "Phones": "phones.html",
+    "Computing": "computing.html",
+    "Electronics": "electronics.html",
+    "Games": "games.html",
+    "Film & TV": "film-tv.html",
+    "Accessories": "accessories.html"
+};
+
+const categories = Object.keys(pages);
+
+// Function to redirect based on input
+function goToPage() {
+    let query = searchInput.value.trim().toLowerCase();
+    let page = categories.find(cat => cat.toLowerCase().includes(query));
+    if(page) {
+        window.location.href = pages[page];
+    } else {
+        alert("No page found for: " + searchInput.value);
+    }
+}
+
+// Show dropdown suggestions
+searchInput.addEventListener("keyup", function(e) {
+    let value = searchInput.value.toLowerCase();
+    resultsBox.innerHTML = "";
+
+    if(value === "") {
+        resultsBox.style.display = "none";
+        return;
+    }
+
+    let matches = categories.filter(cat => cat.toLowerCase().includes(value));
+
+    matches.forEach(match => {
+        let div = document.createElement("div");
+        div.textContent = match;
+
+        div.onclick = () => {
+            searchInput.value = match;
+            resultsBox.style.display = "none";
+            goToPage(); // optional: redirect immediately when clicked
+        };
+
+        resultsBox.appendChild(div);
+    });
+
+    resultsBox.style.display = matches.length ? "flex" : "none";
+
+    // If Enter key is pressed, redirect
+    if(e.key === "Enter") {
+        goToPage();
+    }
+});
+
+// Redirect on search button click
+searchBtn.addEventListener("click", goToPage);
+//search end
+
+
+//results start
+const container = document.getElementById("itemsContainer");
+
+const scrollAmount = 200;
+
+document.getElementById("scrollRight").addEventListener("click", () => {
+
+    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 5) {
+        // reached end -> go back to start
+        container.scrollTo({
+            left: 0,
+            behavior: "smooth"
+        });
+    } else {
+        container.scrollBy({
+            left: scrollAmount,
+            behavior: "smooth"
+        });
+    }
+
+});
+
+document.getElementById("scrollLeft").addEventListener("click", () => {
+
+    if (container.scrollLeft <= 0) {
+        // reached start -> go to end
+        container.scrollTo({
+            left: container.scrollWidth,
+            behavior: "smooth"
+        });
+    } else {
+        container.scrollBy({
+            left: -scrollAmount,
+            behavior: "smooth"
+        });
+    }
+
+});
+//results end
+
+//recommended start
+function scrollCards(containerId, direction){
+	const container = document.getElementById(containerId);
+
+	if (!container) return;
+
+	container.scrollBy({
+		left: direction * 320,
+		behavior: "smooth"
+	});
+}
+//recommended end
+
+//reveiws start
+function scrollReviews(direction) {
+    const container = document.getElementById("reviewsContainer");
+    const scrollAmount = 300; // scroll per click
+    container.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth"
+    });
+}
+//reveiws end
+
+</script>
+</body>
+</html>
